@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kidpreneur Leadership Quiz 🌟</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #764ba2;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.2em;
+        }
+
+        .question-container {
+            margin: 30px 0;
+            padding: 20px;
+            background: #f8f9ff;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+        }
+
+        .question {
+            font-size: 1.3em;
+            color: #333;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .option {
+            background: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            border: 3px solid #e0e0e0;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.1em;
+        }
+
+        .option:hover {
+            border-color: #667eea;
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .option.selected {
+            border-color: #667eea;
+            background: #e8ecff;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: transform 0.2s;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            height: 10px;
+            border-radius: 10px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            height: 100%;
+            transition: width 0.3s;
+        }
+
+        .results {
+            display: none;
+            text-align: center;
+        }
+
+        .role-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin: 20px 0;
+        }
+
+        .role-title {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+
+        .role-description {
+            font-size: 1.2em;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .skills-list {
+            background: rgba(255,255,255,0.2);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: left;
+            margin: 20px 0;
+        }
+
+        .skills-list h3 {
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .skills-list li {
+            margin: 10px 0;
+            font-size: 1.1em;
+            padding-left: 10px;
+        }
+
+        .emoji {
+            font-size: 3em;
+            margin: 20px 0;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            .question {
+                font-size: 1.1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌟 Kidpreneur Leadership Quiz 🌟</h1>
+            <p class="subtitle">Discover Your Perfect Business Role!</p>
+        </div>
+
+        <div id="quiz-section">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress"></div>
+            </div>
+            
+            <div id="question-display"></div>
+            
+            <div class="navigation">
+                <button class="btn" id="prev-btn" onclick="previousQuestion()" style="display: none;">⬅️ Back</button>
+                <button class="btn" id="next-btn" onclick="nextQuestion()" disabled>Next ➡️</button>
+            </div>
+        </div>
+
+        <div id="results-section" class="results"></div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                question: "🎨 When your Kidpreneur team starts choosing what to make, what will interest you most?",
+                options: [
+                    { text: "Making sure everyone's ideas are heard and everyone feels involved", role: "team" },
+                    { text: "Creating a timeline and plan for the whole year ahead", role: "planning" },
+                    { text: "Working out how much supplies will cost and if we can afford it", role: "financial" },
+                    { text: "Thinking about how to make it look amazing and safe for customers", role: "product" },
+                    { text: "Designing a cool brand name and logo for our products", role: "marketing" },
+                    { text: "Imagining how we'll set up our stall and get students excited to buy", role: "sales" }
+                ]
+            },
+            {
+                question: "📝 During your weekly Kidpreneur sessions, what will you enjoy most?",
+                options: [
+                    { text: "Making sure everyone's getting along and feels happy and included", role: "team" },
+                    { text: "Organising tasks and keeping track of what needs to be done each week", role: "planning" },
+                    { text: "Keeping a record of what we've spent and what we still need to buy", role: "financial" },
+                    { text: "Making the products and checking they're high quality and safe", role: "product" },
+                    { text: "Working on posters, stickers, and making everything look professional", role: "marketing" },
+                    { text: "Thinking about our customers and how to make them want to buy", role: "sales" }
+                ]
+            },
+            {
+                question: "💪 What are you naturally good at?",
+                options: [
+                    { text: "Being friendly, listening to others, and helping people work together", role: "team" },
+                    { text: "Making schedules, staying organised, and managing time well", role: "planning" },
+                    { text: "Maths, budgets, and working out the best prices", role: "financial" },
+                    { text: "Being creative, neat, and noticing small details that matter", role: "product" },
+                    { text: "Art, design, and using Canva or other creative programs", role: "marketing" },
+                    { text: "Talking to people, being friendly, and thinking like a customer", role: "sales" }
+                ]
+            },
+            {
+                question: "🎯 Imagine your teacher says there's a safety issue with your product. What would your first thought be?",
+                options: [
+                    { text: "Let's bring everyone together so we can solve this as a team", role: "team" },
+                    { text: "We need to reorganise our schedule to fix this quickly", role: "planning" },
+                    { text: "Will fixing this cost more money? Do we need to change our budget?", role: "financial" },
+                    { text: "I'll work out how to make it safer and add proper labels and warnings", role: "product" },
+                    { text: "We can create signs that explain how to use it safely", role: "marketing" },
+                    { text: "I'll make sure we explain the safety features when we're selling it", role: "sales" }
+                ]
+            },
+            {
+                question: "🌈 When market day arrives in Term 4, what will make you most excited?",
+                options: [
+                    { text: "Seeing the whole team working together happily - everyone included!", role: "team" },
+                    { text: "Seeing our year-long plan come together perfectly on time!", role: "planning" },
+                    { text: "Counting up all the money we make and seeing our profit!", role: "financial" },
+                    { text: "Customers seeing how beautiful and high-quality our products are", role: "product" },
+                    { text: "Students recognising our brand and wanting to come to our stall", role: "marketing" },
+                    { text: "Talking to customers and helping them find the perfect product!", role: "sales" }
+                ]
+            },
+            {
+                question: "🔧 Imagine you're running out of materials during a session. What would you do?",
+                options: [
+                    { text: "Check in with everyone - how is everyone feeling about this problem?", role: "team" },
+                    { text: "Adjust our schedule and work out a new plan for upcoming weeks", role: "planning" },
+                    { text: "Check our budget to see if we can afford to buy more materials", role: "financial" },
+                    { text: "Think creatively - can we modify the design to use what we have?", role: "product" },
+                    { text: "Maybe we can make this a 'limited edition' in our marketing!", role: "marketing" },
+                    { text: "We could offer bundles or deals to make sure we sell everything we have", role: "sales" }
+                ]
+            },
+            {
+                question: "📱 If you could focus on one task for Kidpreneur, what would you choose?",
+                options: [
+                    { text: "Being the person who makes sure everyone feels valued and heard", role: "team" },
+                    { text: "Creating timelines, checklists, and keeping everything organised", role: "planning" },
+                    { text: "Managing our budget spreadsheet and working out pricing", role: "financial" },
+                    { text: "Designing packaging and quality-checking every single product", role: "product" },
+                    { text: "Making posters, ads, and designing an eye-catching stall", role: "marketing" },
+                    { text: "Planning how to arrange products and practising sales strategies", role: "sales" }
+                ]
+            },
+            {
+                question: "⭐ What would be your dream compliment on market day?",
+                options: [
+                    { text: "Your team was so happy and worked together beautifully!", role: "team" },
+                    { text: "Everything ran so smoothly - you planned this perfectly!", role: "planning" },
+                    { text: "Wow, you made heaps of profit! You're brilliant with money!", role: "financial" },
+                    { text: "These are the best quality products I've seen - so beautiful!", role: "product" },
+                    { text: "I love your branding! Your stall looks so professional and fun!", role: "marketing" },
+                    { text: "You were so helpful and friendly - I had to buy something!", role: "sales" }
+                ]
+            }
+        ];
+
+        let currentQuestion = 0;
+        let answers = {
+            team: 0,
+            planning: 0,
+            financial: 0,
+            product: 0,
+            marketing: 0,
+            sales: 0
+        };
+        let selectedOption = null;
+
+        const roleInfo = {
+            team: {
+                title: "Team Leader",
+                emoji: "🤝",
+                description: "You're brilliant at bringing people together! You know how to make sure everyone feels included, valued, and happy. You're the heart of the team who keeps everyone working well together.",
+                skills: [
+                    "Bringing people together and making everyone feel included",
+                    "Listening to team members' ideas and feelings",
+                    "Solving disagreements and keeping everyone happy",
+                    "Noticing when someone needs help or feels left out",
+                    "Keeping the team motivated and working as friends"
+                ],
+                tasks: "You'll run friendly team meetings, check in with team members to see how they're feeling, help solve any friendship issues, make sure everyone's voice is heard, celebrate successes together, and keep the team spirit strong all year!"
+            },
+            planning: {
+                title: "Planning Leader",
+                emoji: "📋",
+                description: "You're a superstar at organisation and time management! You love creating schedules, making lists, and keeping everything on track. You make sure tasks get done on time throughout the year.",
+                skills: [
+                    "Creating schedules and timelines for the whole year",
+                    "Organising tasks and making sure things get done on time",
+                    "Making checklists and keeping track of what's finished",
+                    "Planning ahead so nothing is left until the last minute",
+                    "Coordinating different tasks so everything flows smoothly"
+                ],
+                tasks: "You'll create weekly schedules, make task lists, set deadlines, coordinate who does what when, track progress throughout the year, plan ahead for market day, and make sure everything runs on time from Term 1 to Term 4!"
+            },
+            financial: {
+                title: "Financial Leader",
+                emoji: "💰",
+                description: "You're brilliant with numbers and money! You'll make sure your Kidpreneur business stays within budget and makes a profit. Every successful business needs someone like you!",
+                skills: [
+                    "Working with numbers and doing maths quickly",
+                    "Creating budgets for purchasing materials",
+                    "Tracking all money spent throughout the year",
+                    "Working out pricing strategies to make profit",
+                    "Managing money on market day"
+                ],
+                tasks: "You'll keep a budget spreadsheet, work out how much materials cost, decide on product prices, track expenses all year, handle the money box on market day, and calculate total profit!"
+            },
+            product: {
+                title: "Product Leader",
+                emoji: "✨",
+                description: "You're creative, detail-focused, and love making things perfect! You'll make sure every product is high quality, safe, and beautifully made so customers love what they buy.",
+                skills: [
+                    "Being creative and designing beautiful products",
+                    "Paying attention to small details and quality",
+                    "Checking for safety and managing risks",
+                    "Creating proper labels (ingredients, warnings, etc.)",
+                    "Designing packaging that looks professional"
+                ],
+                tasks: "You'll help design the product, make sure quality is consistent, create safety labels, check ingredients are listed, design packaging, quality-check every item before sale, and make sure products are safe!"
+            },
+            marketing: {
+                title: "Marketing Leader",
+                emoji: "🎨",
+                description: "You're a creative genius who knows how to make things look amazing! You'll create the visual identity of your business and make sure students want to visit your stall.",
+                skills: [
+                    "Creating logos, posters, and designs",
+                    "Using computers and design programs like Canva",
+                    "Making everything look professional and eye-catching",
+                    "Thinking of creative ways to promote products",
+                    "Designing stalls that attract customers"
+                ],
+                tasks: "You'll design the logo and branding, make posters and advertisements, create stickers, design price tags, plan how the stall will look, and make sure everything is colourful and eye-catching on market day!"
+            },
+            sales: {
+                title: "Sales Leader",
+                emoji: "🗣️",
+                description: "You're friendly, creative, and think like a customer! You'll help work out the best way to sell products and make sure your stall is set up to attract buyers on market day.",
+                skills: [
+                    "Thinking about what customers want",
+                    "Being friendly and welcoming to students",
+                    "Coming up with bundle deals and pricing strategies",
+                    "Setting up displays that make people want to buy",
+                    "Adjusting prices and deals during market day if needed"
+                ],
+                tasks: "You'll help plan the stall layout, think of bundle deals (like 2 for $5), organise products by price, greet customers on market day, help them choose products, and adjust strategies if things aren't selling!"
+            }
+        };
+
+        function displayQuestion() {
+            const q = questions[currentQuestion];
+            const questionHTML = `
+                <div class="question-container">
+                    <div class="question">${q.question}</div>
+                    <div class="options">
+                        ${q.options.map((opt, index) => `
+                            <div class="option" onclick="selectOption(${index})" id="option-${index}">
+                                ${opt.text}
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('question-display').innerHTML = questionHTML;
+            updateProgress();
+            updateButtons();
+        }
+
+        function selectOption(index) {
+            // Remove previous selection
+            document.querySelectorAll('.option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            
+            // Add selection to clicked option
+            document.getElementById(`option-${index}`).classList.add('selected');
+            selectedOption = index;
+            
+            // Enable next button
+            document.getElementById('next-btn').disabled = false;
+        }
+
+        function nextQuestion() {
+            if (selectedOption === null) return;
+            
+            // Record answer
+            const selectedRole = questions[currentQuestion].options[selectedOption].role;
+            answers[selectedRole]++;
+            
+            selectedOption = null;
+            currentQuestion++;
+            
+            if (currentQuestion < questions.length) {
+                displayQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                // Subtract the previous answer
+                currentQuestion--;
+                const lastSelected = document.querySelector('.option.selected');
+                if (lastSelected) {
+                    const optIndex = parseInt(lastSelected.id.split('-')[1]);
+                    const selectedRole = questions[currentQuestion].options[optIndex].role;
+                    answers[selectedRole]--;
+                }
+                displayQuestion();
+            }
+        }
+
+        function updateProgress() {
+            const progress = ((currentQuestion) / questions.length) * 100;
+            document.getElementById('progress').style.width = progress + '%';
+        }
+
+        function updateButtons() {
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            
+            if (currentQuestion > 0) {
+                prevBtn.style.display = 'inline-block';
+            } else {
+                prevBtn.style.display = 'none';
+            }
+            
+            if (currentQuestion === questions.length - 1) {
+                nextBtn.textContent = 'See Results! 🎉';
+            } else {
+                nextBtn.textContent = 'Next ➡️';
+            }
+        }
+
+        function showResults() {
+            // Sort roles by score
+            let sortedRoles = Object.entries(answers).sort((a, b) => b[1] - a[1]);
+            let topRole = sortedRoles[0][0];
+            let topScore = sortedRoles[0][1];
+            let secondRole = sortedRoles[1][0];
+            let secondScore = sortedRoles[1][1];
+            
+            // Check if there's a close second role (within 1 point)
+            let hasCloseSecond = (topScore - secondScore) <= 1 && secondScore > 0;
+            
+            let resultsHTML = '';
+            
+            if (hasCloseSecond) {
+                // Show both roles
+                const role1 = roleInfo[topRole];
+                const role2 = roleInfo[secondRole];
+                
+                resultsHTML = `
+                    <div style="text-align: center; margin-bottom: 30px;">
+                        <h2 style="color: #764ba2; font-size: 2em;">You're a great match for TWO roles! 🌟🌟</h2>
+                        <p style="font-size: 1.2em; color: #666; margin-top: 10px;">
+                            This is fantastic! You have strengths in multiple areas, which makes you super valuable to your team!
+                        </p>
+                    </div>
+                    
+                    <div class="role-card">
+                        <div class="emoji">${role1.emoji}</div>
+                        <div class="role-title">${role1.title}</div>
+                        <div class="role-description">${role1.description}</div>
+                        
+                        <div class="skills-list">
+                            <h3>💫 Your Superpowers:</h3>
+                            <ul>
+                                ${role1.skills.map(skill => `<li>✓ ${skill}</li>`).join('')}
+                            </ul>
+                        </div>
+                        
+                        <div class="skills-list">
+                            <h3>🎯 What You'll Do:</h3>
+                            <p>${role1.tasks}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="role-card" style="margin-top: 20px;">
+                        <div class="emoji">${role2.emoji}</div>
+                        <div class="role-title">${role2.title}</div>
+                        <div class="role-description">${role2.description}</div>
+                        
+                        <div class="skills-list">
+                            <h3>💫 Your Superpowers:</h3>
+                            <ul>
+                                ${role2.skills.map(skill => `<li>✓ ${skill}</li>`).join('')}
+                            </ul>
+                        </div>
+                        
+                        <div class="skills-list">
+                            <h3>🎯 What You'll Do:</h3>
+                            <p>${role2.tasks}</p>
+                        </div>
+                    </div>
+                    
+                    <div style="background: #f8f9ff; padding: 20px; border-radius: 15px; margin-top: 20px; border-left: 5px solid #667eea;">
+                        <p style="font-size: 1.2em; color: #333;">
+                            <strong>💡 What this means:</strong> You could take on either of these roles, or even help out with both! 
+                            Talk to your team about where you're most needed. Having skills in multiple areas makes you 
+                            incredibly flexible and valuable! 🌈
+                        </p>
+                    </div>
+                `;
+            } else {
+                // Show single top role
+                const role = roleInfo[topRole];
+                
+                resultsHTML = `
+                    <div class="role-card">
+                        <div class="emoji">${role.emoji}</div>
+                        <div class="role-title">${role.title}</div>
+                        <div class="role-description">${role.description}</div>
+                        
+                        <div class="skills-list">
+                            <h3>💫 Your Superpowers:</h3>
+                            <ul>
+                                ${role.skills.map(skill => `<li>✓ ${skill}</li>`).join('')}
+                            </ul>
+                        </div>
+                        
+                        <div class="skills-list">
+                            <h3>🎯 What You'll Do:</h3>
+                            <p>${role.tasks}</p>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            resultsHTML += `
+                <div style="background: #f8f9ff; padding: 20px; border-radius: 15px; margin-top: 20px; border-left: 5px solid #667eea;">
+                    <p style="font-size: 1.1em; color: #333;">
+                        <strong>Remember:</strong> Every role is super important! Your Kidpreneur business needs ALL of these leaders to succeed. 
+                        Work together as a team throughout the year and you'll be amazing! 🌟
+                    </p>
+                </div>
+                
+                <button class="btn" onclick="restartQuiz()">Take Quiz Again 🔄</button>
+            `;
+            
+            document.getElementById('quiz-section').style.display = 'none';
+            document.getElementById('results-section').innerHTML = resultsHTML;
+            document.getElementById('results-section').style.display = 'block';
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            answers = {
+                team: 0,
+                planning: 0,
+                financial: 0,
+                product: 0,
+                marketing: 0,
+                sales: 0
+            };
+            selectedOption = null;
+            
+            document.getElementById('quiz-section').style.display = 'block';
+            document.getElementById('results-section').style.display = 'none';
+            displayQuestion();
+        }
+
+        // Initialize quiz
+        displayQuestion();
+    </script>
+</body>
+</html>
